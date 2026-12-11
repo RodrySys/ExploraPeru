@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explora Perú | Servicios Turísticos en Cusco y el Perú</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ENCABEZADO (30% Marrón) -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <div class="logo" id="logoInicio" title="Volver a la página principal">
+                <span class="logo-icon">☀</span>
+                <h1>Explora <span>Perú</span></h1>
+            </div>
+            <nav class="nav-links">
+                <a href="#servicios" id="linkCatalogo">Servicios Turísticos</a>
+                <a href="#recomendaciones">Guía del Turista</a>
+                <button class="btn-outline-light" id="btnMisReservas">Mis Reservas (0)</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- VISTA PRINCIPAL DEL TURISTA (Portada + Sugerencia Machu Picchu + Catálogo) -->
+    <div id="vistaPrincipal">
+        <!-- BANNER PRINCIPAL CON SUGERENCIA INTERACTIVA DE MACHU PICCHU -->
+        <section class="hero">
+            <div class="container hero-content">
+                <span class="badge-orange">Turismo Auténtico • Cusco y todo el Perú</span>
+                <h2>Descubre los destinos más emblemáticos del Perú</h2>
+                <p>Explora nuestros servicios turísticos con imágenes reales, precios transparentes, itinerarios ordenados y reseñas verificadas de otros viajeros.</p>
+                
+                <!-- Buscador con lista de sugerencias al hacer clic -->
+                <div class="search-wrapper">
+                    <div class="search-bar">
+                        <input type="text" id="inputBusqueda" autocomplete="off" placeholder="Escribe o haz clic aquí (Sugerido: Machu Picchu...)">
+                        <button class="btn-primary" id="btnBuscar">Buscar</button>
+                    </div>
+
+                    <div class="search-dropdown" id="dropdownSugerencias">
+                        <div class="dropdown-item" onclick="irADetalleServicio(1)">
+                            <img src="https://images.unsplash.com/photo-1587595431973-160d0d94add1?auto=format&fit=crop&w=150&q=80" alt="Machu Picchu">
+                            <div>
+                                <strong>🔥 Sugerido: Machu Picchu Full Day en Tren</strong>
+                                <span>Clic para ver imagen, precios desde S/ 690 y reseñas →</span>
+                            </div>
+                        </div>
+                        <div class="dropdown-item" onclick="irADetalleServicio(2)">
+                            <img src="https://images.unsplash.com/photo-1580619305218-8423a7ef79b4?auto=format&fit=crop&w=150&q=80" alt="Vinicunca">
+                            <div>
+                                <strong>Montaña de 7 Colores (Vinicunca)</strong>
+                                <span>Clic para ver imagen, precios desde S/ 135 y reseñas →</span>
+                            </div>
+                        </div>
+                        <div class="dropdown-item" onclick="irADetalleServicio(3)">
+                            <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=150&q=80" alt="Laguna Humantay">
+                            <div>
+                                <strong>Laguna Humantay y Nevado Salkantay</strong>
+                                <span>Clic para ver imagen, precios desde S/ 130 y reseñas →</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TARJETA SUGERIDA DE MACHU PICCHU (AL DAR CLIC DIRIGE A SUS DATOS) -->
+                <div class="featured-suggestion-banner" id="bannerSugerenciaMachuPicchu" role="button" tabindex="0">
+                    <img src="https://images.unsplash.com/photo-1587595431973-160d0d94add1?auto=format&fit=crop&w=300&q=80" alt="Machu Picchu Cusco">
+                    <div class="featured-suggestion-text">
+                        <span class="pill-featured">★ Destino Sugerido en Cusco</span>
+                        <h4>Machu Picchu Full Day — Ciudadela Inca</h4>
+                        <p>Haz clic aquí para abrir su vista completa con fotografía, precios, itinerario y reseñas de otros turistas.</p>
+                    </div>
+                    <span class="featured-arrow">Ver precios y reseñas →</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- CATÁLOGO DE SERVICIOS TURÍSTICOS (60% Blanco) -->
+        <main class="container main-section" id="servicios">
+            <div class="section-header">
+                <div>
+                    <h3>Servicios Turísticos Brindados</h3>
+                    <p class="subtitle">Haz clic en cualquier servicio para dirigirte a ver sus precios, imagen y reseñas ordenadas</p>
+                </div>
+
+                <div class="filter-buttons" id="filtrosCategoria">
+                    <button class="filter-btn active" data-categoria="todos">Todos</button>
+                    <button class="filter-btn" data-categoria="Arqueología">Arqueología</button>
+                    <button class="filter-btn" data-categoria="Naturaleza">Naturaleza</button>
+                    <button class="filter-btn" data-categoria="Aventura">Aventura</button>
+                </div>
+            </div>
+
+            <!-- Tarjetas generadas dinámicamente con imágenes -->
+            <div class="services-grid" id="contenedorServicios"></div>
+        </main>
+    </div>
+
+    <!-- VISTA DEDICADA AL SERVICIO SELECCIONADO (Se muestra al dar clic en Machu Picchu o cualquier tour) -->
+    <section class="container detail-page-view hidden" id="vistaDetalleServicio">
+        <div class="detail-topbar">
+            <button class="btn-back" id="btnVolverCatalogo">← Volver al catálogo de Explora Perú</button>
+            <span class="breadcrumb" id="breadcrumbServicio">Explora Perú / Servicios</span>
+        </div>
+
+        <!-- Contenido ordenado: Imagen + Precios + Itinerario + Reseñas -->
+        <div id="contenidoDetalleCompleto"></div>
+    </section>
+
+    <!-- RECOMENDACIONES PARA EL TURISTA -->
+    <section class="info-band" id="recomendaciones">
+        <div class="container info-grid">
+            <div class="info-item">
+                <span class="info-number">01 • Destino Sugerido</span>
+                <h4>Machu Picchu Organizado</h4>
+                <p>Revisa tarifas diferenciadas para turista peruano, estudiante y extranjero, con tren panorámico y guía oficial.</p>
+            </div>
+            <div class="info-item">
+                <span class="info-number">02 • Itinerarios Claros</span>
+                <h4>Información Ordenada</h4>
+                <p>Al seleccionar cualquier paquete visualizas su fotografía, horarios paso a paso, altitud y servicios incluidos.</p>
+            </div>
+            <div class="info-item">
+                <span class="info-number">03 • Comunidad Viajera</span>
+                <h4>Reseñas de Otros Turistas</h4>
+                <p>Lee experiencias reales antes de reservar y deja tu propia calificación y comentario después de tu visita.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA (30% Marrón) -->
+    <footer class="footer">
+        <div class="container footer-content">
+            <p><strong>Explora Perú</strong> — Plataforma de Turismo Cultural, Naturaleza y Aventura.</p>
+            <p class="footer-copy">Cusco • Lima • Ica • Puerto Maldonado • © 2026 Explora Perú</p>
+        </div>
+    </footer>
+
+    <!-- MODAL DE MIS RESERVAS -->
+    <div class="modal-overlay" id="modalReservas">
+        <div class="modal-box" style="max-width: 560px;">
+            <button class="modal-close" id="cerrarModalReservas">&times;</button>
+            <h3 style="margin-bottom: 14px; color: var(--marron-oscuro);">🎒 Mis Servicios Reservados — Explora Perú</h3>
+            <div id="listaReservasUsuario"></div>
+        </div>
+    </div>
+
+    <!-- NOTIFICACIÓN FLOTANTE -->
+    <div class="toast" id="toastNotificacion"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
